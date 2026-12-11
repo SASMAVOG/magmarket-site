@@ -16,5 +16,5 @@ jobs:
           username: magmarz
           password: ${{ secrets.FTP_PASSWORD }}
           local_path: ./index.html
-          remote_path: /home/magmarz/www/index.html
+          remote_path: www/index.html
           sftp_only: true
