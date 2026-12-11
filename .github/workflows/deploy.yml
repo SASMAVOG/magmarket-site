@@ -8,16 +8,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+      - name: Envoi SFTP vers OVH
+        uses: wlixcc/SFTP-Deploy-Action@v1.2.4
         with:
           server: ftp.cluster129.hosting.ovh.net
+          port: 22
           username: magmarz
           password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
-          server-dir: www/
-          exclude: |
-            **/.git*
-            **/.git*/**
-            .github/**
-            CNAME
-            README.md
+          local_path: ./index.html
+          remote_path: /home/magmarz/www/index.html
+          sftp_only: true
