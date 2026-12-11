@@ -9,12 +9,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Envoi SFTP vers OVH
-        uses: wlixcc/SFTP-Deploy-Action@v1.2.4
-        with:
-          server: ftp.cluster129.hosting.ovh.net
-          port: 22
-          username: magmarz
-          password: ${{ secrets.FTP_PASSWORD }}
-          local_path: ./index.html
-          remote_path: www/index.html
-          sftp_only: true
+        env:
+          SSHPASS: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          sudo apt-get install -y sshpass > /dev/null
+          printf 'ls\n-mkdir www\nput index.html www/index.html\nls www\n' > cmds.txt
+          sshpass -e sftp -o StrictHostKeyChecking=accept-new magmarz@ftp.cluster129.hosting.ovh.net < cmds.txt
