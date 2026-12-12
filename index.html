@@ -3,55 +3,782 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MAG MARKET – Épicerie internationale à Strasbourg</title>
-<meta name="description" content="MAG MARKET, épicerie de proximité à Strasbourg : produits d'Europe de l'Est, du Caucase et d'Asie centrale, boucherie halal, boulangerie Blé et Pic.">
+<title>MAG MARKET Strasbourg</title>
+<meta name="claude:search" content="Site vitrine de MAG MARKET, supermarché de Strasbourg-Hautepierre. On explore quatre rayons (boulangerie, boucherie, épicerie de l'Est, poissonnerie), on filtre une sélection de produits avec fiches détaillées, puis on trouve l'adresse, les horaires et l'itinéraire. Ambiance de marché gourmand en vert forêt, crème et jaune doré, avec illustrations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
 <style>
-:root{--bordeaux:#6b1a2b;--or:#c9a24a;--creme:#faf5ec;--texte:#2b2024}
-*{box-sizing:border-box}
-body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--texte);background:var(--creme);line-height:1.6}
-header{background:var(--bordeaux);color:#fff;text-align:center;padding:64px 20px}
-header h1{margin:0;font-size:2.8rem;letter-spacing:.12em}
-header h1 span{color:var(--or)}
-header p{margin:12px auto 0;max-width:560px;font-size:1.15rem}
-.btn{display:inline-block;margin-top:24px;padding:12px 26px;background:var(--or);color:var(--bordeaux);text-decoration:none;font-weight:bold;border-radius:4px}
-section{max-width:960px;margin:0 auto;padding:48px 20px}
-h2{color:var(--bordeaux);border-bottom:2px solid var(--or);display:inline-block;padding-bottom:4px}
-.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:20px}
-.carte{background:#fff;border-top:4px solid var(--or);padding:20px;border-radius:4px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-.carte h3{margin-top:0;color:var(--bordeaux)}
-table{border-collapse:collapse;margin-top:16px}
-td{padding:6px 24px 6px 0}
-footer{background:var(--bordeaux);color:#fff;text-align:center;padding:24px 20px;font-size:.9rem}
-footer a{color:var(--or)}
-section a{color:var(--bordeaux)}
+/* Plan : marché gourmand. Vert forêt + crème + jaune doré, rouge en touches (prix, pomme, état fermé).
+   Composition : héros coupé en deux, bandes alternées crème / sable / forêt pour rythmer la visite. */
+:root{
+  --foret:#123A2B; --foret-nuit:#0C2A1F; --creme:#FCFAF2; --sable:#F3ECD8;
+  --or:#F6CB65; --rouge:#B83227; --encre:#16241C; --doux:#44574B; --ligne:#E0D9C2;
+  --titre:"Fraunces",Georgia,"Times New Roman",serif;
+  --texte:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--creme);color:var(--encre);font:400 1.0625rem/1.55 var(--texte);overflow-x:hidden}
+img,svg{max-width:100%}
+h1,h2,h3{font-family:var(--titre);font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--foret);outline-offset:3px;border-radius:6px}
+.sombre :focus-visible,.hero-texte :focus-visible{outline-color:var(--or)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.saut{position:absolute;left:12px;top:-60px;background:var(--or);color:var(--foret);padding:12px 18px;border-radius:10px;font-weight:700;z-index:50;text-decoration:none}
+.saut:focus{top:12px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+section[id]{scroll-margin-top:68px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font:700 1rem var(--texte);text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .18s ease,background-color .18s ease,box-shadow .18s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-or{background:var(--or);color:var(--foret)}
+.btn-or:hover{box-shadow:0 8px 20px rgba(246,203,101,.35)}
+.btn-contour{background:transparent;color:var(--creme);border-color:rgba(252,250,242,.6)}
+.btn-contour:hover{background:rgba(252,250,242,.1)}
+.btn-foret{background:var(--foret);color:var(--creme)}
+.sur-clair{color:var(--foret);border-color:var(--foret)}
+.sur-clair:hover{background:rgba(18,58,43,.06)}
+.oeil{font:700 .8125rem var(--texte);letter-spacing:.14em;text-transform:uppercase;color:var(--rouge);display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.oeil::before{content:"";width:28px;height:2px;background:currentColor}
+.sombre .oeil,.hero-texte .oeil{color:var(--or)}
+
+/* Barre de navigation */
+.barre{position:sticky;top:0;z-index:30;background:#fff;color:var(--foret);border-bottom:1px solid var(--ligne)}
+.barre-in{max-width:1200px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px}
+.logo{display:inline-flex;align-items:center;text-decoration:none}
+.logo img{height:62px;width:auto;display:block}
+.menu-btn{min-width:48px;min-height:48px;border-radius:12px;border:1.5px solid var(--foret);background:transparent;color:inherit;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.menu-btn svg{width:24px;height:24px}
+.nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;padding:6px 20px 20px;border-top:1px solid var(--ligne);flex-direction:column;box-shadow:0 18px 30px -18px rgba(18,58,43,.4)}
+.nav.ouvert{display:flex}
+.nav a{display:flex;align-items:center;min-height:56px;font:600 1.1rem var(--texte);text-decoration:none;border-bottom:1px solid var(--ligne)}
+.nav a:last-child{border:0;margin-top:14px;justify-content:center;background:var(--or);color:var(--foret);border-radius:999px}
+.nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.nav a:last-child:hover{text-decoration:none}
+@media (min-width:860px){
+  .menu-btn{display:none}
+  .nav{display:flex;position:static;flex-direction:row;align-items:center;gap:28px;padding:0;border:0;background:transparent}
+  .nav a{min-height:44px;border:0;font-size:1rem}
+  .nav a:last-child{margin:0;padding:0 22px}
+}
+
+/* Héros */
+.hero{display:grid;grid-template-columns:1fr}
+.hero-texte{background:var(--foret);color:var(--creme);padding:44px 20px 56px;position:relative;overflow:hidden}
+.hero-texte::after{content:"";position:absolute;right:-120px;bottom:-140px;width:360px;height:360px;border-radius:50%;border:1.5px solid rgba(246,203,101,.28);box-shadow:0 0 0 38px rgba(246,203,101,.05)}
+.hero-in{position:relative;z-index:1;max-width:560px}
+.hero h1{font-size:clamp(2.7rem,11vw,5.4rem);font-weight:600;letter-spacing:-.02em;color:var(--creme)}
+.hero h1 em{font-style:italic;font-weight:500;color:var(--or)}
+.hero-sous{margin-top:20px;font-size:1.15rem;max-width:30em;color:#E6EADF}
+.hero-actions{margin-top:30px;display:flex;flex-direction:column;gap:12px}
+.pastille{display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:0 16px;border-radius:999px;font:600 .95rem var(--texte);background:rgba(252,250,242,.1);color:var(--creme);margin-top:28px}
+.pastille i{width:10px;height:10px;border-radius:50%;background:#8BD3A0;flex:none}
+.pastille.ferme i{background:#F08A7E}
+.hero-art{position:relative;min-height:340px;background:#F7E2A6;overflow:hidden}
+.hero-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;display:block}
+@media (min-width:560px){.hero-actions{flex-direction:row}}
+@media (min-width:900px){
+  .hero{grid-template-columns:1.02fr 1fr;min-height:640px}
+  .hero-texte{padding:88px 64px 80px 48px;display:flex;justify-content:flex-end;align-items:center}
+  .hero-art{min-height:0}
+}
+
+/* Rayons */
+.bande{padding:64px 0}
+.bande-sable{background:var(--sable)}
+@media (min-width:900px){.bande{padding:104px 0}}
+.titre-section{font-size:clamp(2rem,6vw,3.4rem);letter-spacing:-.015em}
+.intro{margin-top:14px;max-width:36em;color:var(--doux)}
+.rayons{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (min-width:900px){.rayons{grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:44px}}
+.rayon{width:100%;height:100%;display:flex;flex-direction:column;text-align:left;border:0;padding:0;background:#fff;border-radius:20px;overflow:hidden;cursor:pointer;color:inherit;font:inherit;box-shadow:0 1px 0 var(--ligne),0 10px 24px -14px rgba(18,58,43,.35);transition:transform .2s ease,box-shadow .2s ease;outline-offset:4px}
+.rayon:hover{transform:translateY(-4px);box-shadow:0 1px 0 var(--ligne),0 18px 30px -14px rgba(18,58,43,.45)}
+.rayon[aria-pressed="true"]{box-shadow:0 0 0 3px var(--or),0 14px 28px -14px rgba(18,58,43,.5)}
+.rayon-art{aspect-ratio:5/4;background:var(--teinte);display:block}
+.rayon-art{position:relative;overflow:hidden}
+.rayon-art svg{width:100%;height:100%;display:block}
+.rayon-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.rayon-corps{padding:14px 14px 18px;display:flex;flex-direction:column;gap:4px;flex:1}
+.rayon-nom{font:600 1.25rem var(--titre);color:var(--foret)}
+.rayon-desc{font-size:.95rem;color:var(--doux);line-height:1.35}
+.rayon-go{margin-top:auto;padding-top:10px;font:700 .95rem var(--texte);color:var(--foret);display:inline-flex;align-items:center;gap:6px}
+.rayon-go svg{width:18px;height:18px;transition:transform .2s ease}
+.rayon:hover .rayon-go svg{transform:translateX(4px)}
+
+/* Sélection */
+.filtres{margin-top:30px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.chip{min-height:46px;padding:0 18px;border-radius:999px;border:1.5px solid var(--foret);background:transparent;color:var(--foret);font:600 .97rem var(--texte);cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background-color .18s ease,color .18s ease}
+.chip:hover{background:rgba(18,58,43,.08)}
+.chip[aria-pressed="true"]{background:var(--foret);color:var(--creme)}
+.chip small{font:600 .8rem var(--texte);opacity:.75}
+.bascule{min-height:46px;display:inline-flex;align-items:center;gap:10px;font:600 .97rem var(--texte);color:var(--foret);cursor:pointer;padding:0 6px}
+.bascule input{width:22px;height:22px;accent-color:var(--foret);flex:none;margin:0}
+.resultat{margin-top:18px;color:var(--doux);font-weight:500}
+.produits{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (min-width:700px){.produits{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}
+@media (min-width:1000px){.produits{grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}}
+.produit{width:100%;height:100%;display:flex;flex-direction:column;text-align:left;border:1px solid var(--ligne);background:#fff;border-radius:18px;overflow:hidden;padding:0;cursor:pointer;color:inherit;font:inherit;transition:transform .2s ease,box-shadow .2s ease}
+.produit:hover{transform:translateY(-3px);box-shadow:0 14px 26px -16px rgba(18,58,43,.45)}
+.produit-art{aspect-ratio:1/1;background:var(--teinte);display:grid;place-items:center}
+.produit-art svg{width:78%;height:78%}
+.produit-art{position:relative;overflow:hidden}
+.produit-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.produit-corps{padding:12px 14px 16px;display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+.produit-rayon{font:700 .72rem var(--texte);letter-spacing:.1em;text-transform:uppercase;color:var(--doux)}
+.produit-nom{font:600 1.08rem/1.2 var(--titre);color:var(--foret);overflow-wrap:anywhere}
+.vide[hidden]{display:none}
+.vide{margin-top:20px;padding:22px;border:1.5px dashed var(--foret);border-radius:18px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.note{margin-top:26px;font-size:.92rem;color:var(--doux);max-width:46em}
+
+/* Fiche produit */
+dialog{border:0;padding:0;border-radius:24px;background:var(--creme);color:var(--encre);width:min(calc(100% - 24px),580px);max-height:calc(100dvh - 24px);overflow:auto;box-shadow:0 30px 70px -20px rgba(12,42,31,.6);margin:auto}
+dialog::backdrop{background:rgba(12,42,31,.68)}
+html.anim dialog[open]{animation:monte .28s cubic-bezier(.2,.7,.2,1)}
+html.anim dialog[open]::backdrop{animation:fond .28s ease}
+@keyframes fond{from{opacity:0}to{opacity:1}}
+@keyframes monte{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.fiche{position:relative}
+.fiche-art{background:var(--teinte);aspect-ratio:16/10;display:grid;place-items:center}
+.fiche-art svg{height:82%;width:auto;max-width:90%}
+.fiche-art{position:relative;overflow:hidden}
+.fiche-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.fiche-corps{padding:22px 24px 26px;display:flex;flex-direction:column;gap:12px}
+.fiche-corps h3{font-size:clamp(1.7rem,6vw,2.2rem);color:var(--foret)}
+.fiche-rayon{font:700 .78rem var(--texte);letter-spacing:.12em;text-transform:uppercase;color:var(--rouge)}
+.fiche-note{font-size:.9rem;color:var(--doux);padding-top:12px;border-top:1px solid var(--ligne)}
+.fiche-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.fermer{position:absolute;top:12px;right:12px;width:48px;height:48px;border-radius:50%;border:0;background:var(--creme);color:var(--foret);display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.fermer svg{width:22px;height:22px}
+
+/* Visite */
+.sombre{background:var(--foret);color:var(--creme)}
+.sombre .titre-section{color:var(--creme)}
+.visite{display:grid;grid-template-columns:1fr;gap:36px;align-items:start}
+@media (min-width:900px){.visite{grid-template-columns:1.05fr .95fr;gap:72px}}
+.adresse{margin-top:22px;font:500 1.5rem/1.3 var(--titre);font-style:normal}
+.adresse span{display:block;color:var(--or)}
+.tel{margin-top:14px;color:#E6EADF}
+.tel a{color:var(--or);font-weight:700}
+.visite-actions{margin-top:28px;display:flex;flex-direction:column;gap:12px}
+@media (min-width:560px){.visite-actions{flex-direction:row;flex-wrap:wrap}}
+.facade{margin:34px 0 0}
+.facade img{width:100%;height:auto;max-height:420px;object-fit:cover;border-radius:22px;display:block}
+.facade figcaption{margin-top:10px;font-size:.92rem;color:#D9DFD5}
+.copie{margin-top:12px;min-height:1.5em;color:#E6EADF;font-size:.95rem}
+.horaires{background:var(--creme);color:var(--encre);border-radius:26px;padding:26px 24px 24px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.horaires h3{font-size:1.6rem;color:var(--foret)}
+.statut{display:inline-flex;align-items:center;gap:10px;margin-top:14px;min-height:40px;padding:0 16px;border-radius:999px;font:700 .95rem var(--texte);background:#DDEFE2;color:#0D4A2A}
+.statut i{width:10px;height:10px;border-radius:50%;background:#1E9B57;flex:none}
+.statut.ferme{background:#F8DEDA;color:#8E2219}
+.statut.ferme i{background:var(--rouge)}
+.horaires table{width:100%;border-collapse:collapse;margin-top:16px;font-variant-numeric:tabular-nums}
+.horaires td{padding:11px 4px;border-bottom:1px solid var(--ligne)}
+.horaires td:last-child{text-align:right;font-weight:600}
+.horaires tr:last-child td{border:0}
+.horaires tr.aujourdhui td{background:#FBF1D2;font-weight:700;color:var(--foret)}
+.horaires tr.aujourdhui td:first-child{padding-left:12px;border-radius:10px 0 0 10px}
+.horaires tr.aujourdhui td:last-child{padding-right:12px;border-radius:0 10px 10px 0}
+.horaires .note{margin-top:14px}
+
+/* Pied */
+.pied{background:var(--foret-nuit);color:#D9DFD5;padding:44px 0 34px}
+.pied-in{display:grid;gap:28px}
+@media (min-width:900px){.pied-in{grid-template-columns:1.2fr 1fr 1fr;align-items:start}}
+.pied .logo{background:#fff;border-radius:16px;padding:8px 16px}
+.pied .logo img{height:84px}
+.pied h2{font:700 .8rem var(--texte);letter-spacing:.14em;text-transform:uppercase;color:var(--or);margin-bottom:10px}
+.pied ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.pied li a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600}
+.pied li a:hover{color:var(--or);text-decoration:underline}
+.pied .copy{margin-top:30px;padding-top:20px;border-top:1px solid rgba(252,250,242,.15);font-size:.9rem;color:#B9C2B6}
+.pied :focus-visible{outline-color:var(--or)}
+
+/* Identité, logo d'ouverture, bandeau */
+[id]{scroll-margin-top:84px}
+.hero-logo{display:inline-block;background:#fff;border-radius:22px;padding:10px 18px;box-shadow:0 18px 34px -14px rgba(0,0,0,.55);transform:rotate(-2deg);margin-bottom:28px}
+.hero-logo img{height:112px;width:auto;display:block}
+@media (min-width:900px){.hero-logo img{height:158px}}
+.l{display:block;overflow:hidden;padding-bottom:.1em}
+.l>span{display:block}
+.hero h1{line-height:1.02}
+.marquee{background:var(--rouge);color:var(--creme);overflow:hidden;border-block:3px solid var(--foret)}
+.marquee-piste{display:flex;width:max-content}
+.marquee-piste span{display:block;padding:14px 0;font:italic 600 clamp(1.3rem,4.4vw,2rem) var(--titre);white-space:nowrap}
+.marquee-piste span:nth-child(2){display:none}
+.etiq{position:absolute;left:8px;bottom:8px;z-index:2;font:700 .68rem var(--texte);letter-spacing:.06em;text-transform:uppercase;background:rgba(252,250,242,.92);color:var(--foret);padding:4px 8px;border-radius:999px}
+.pastille-fixe{display:inline-flex;align-items:center;margin-top:14px;min-height:40px;padding:0 16px;border-radius:999px;font:700 .95rem var(--texte);background:#FBF1D2;color:var(--foret)}
+.pause-btn{position:fixed;left:12px;bottom:12px;z-index:40;min-height:48px;padding:0 16px;border-radius:999px;border:1.5px solid var(--foret);background:var(--creme);color:var(--foret);font:700 .9rem var(--texte);cursor:pointer;box-shadow:0 10px 24px -10px rgba(18,58,43,.5)}
+.pause-btn:disabled{opacity:.75;cursor:default}
+.rayon-art>img,.rayon-art>svg,.produit-art>img,.produit-art>svg{transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover){.rayon:hover .rayon-art>img,.rayon:hover .rayon-art>svg,.produit:hover .produit-art>img,.produit:hover .produit-art>svg{transform:scale(1.07)}}
+.rayon:active .rayon-art>img,.rayon:active .rayon-art>svg{transform:scale(1.05)}
+@keyframes monteL{from{transform:translateY(108%)}}
+@keyframes fondu{from{opacity:0;transform:translateY(12px)}}
+@keyframes revele{from{clip-path:inset(0 0 0 100%)}}
+@keyframes dezoom{from{transform:scale(1.14)}}
+@keyframes entre{from{opacity:0;transform:translateY(18px) scale(.97)}}
+@keyframes defile{to{transform:translateX(-50%)}}
+html.anim .l>span{animation:monteL .95s cubic-bezier(.2,.7,.2,1) both}
+html.anim .l:nth-of-type(1)>span{animation-delay:.12s}
+html.anim .l:nth-of-type(2)>span{animation-delay:.32s}
+html.anim .hero-logo{animation:fondu .8s .05s both}
+html.anim .hero-sous,html.anim .hero-actions{animation:fondu .8s .6s both}
+html.anim .hero-art{animation:revele 1.2s .15s cubic-bezier(.2,.7,.2,1) both}
+html.anim .hero-art img{animation:dezoom 1.8s .15s cubic-bezier(.2,.7,.2,1) both}
+html.anim .marquee-piste span:nth-child(2){display:block}
+html.anim .marquee-piste{animation:defile 26s linear infinite}
+html.anim .rv .rayon-art{clip-path:inset(0 0 100% 0);transition:clip-path .85s cubic-bezier(.2,.7,.2,1) var(--d,0ms)}
+html.anim .rv .rayon-corps{opacity:0;transform:translateY(20px);transition:opacity .6s calc(var(--d,0ms) + 380ms),transform .6s calc(var(--d,0ms) + 380ms)}
+html.anim .rv:not(.vu) .rayon-art>*{transform:scale(1.18)}
+html.anim .rv.vu .rayon-art{clip-path:inset(0)}
+html.anim .rv.vu .rayon-corps{opacity:1;transform:none}
+html.anim .rv2{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+html.anim .rv2.vu{opacity:1;transform:none}
+html.anim .produits li{animation:entre .5s both;animation-delay:calc(var(--i,0)*70ms)}
+
+/* ===== V3 : logo sans fond, couleurs du logo, verre dépoli ===== */
+:root{
+  --titre:"Bricolage Grotesque",system-ui,sans-serif;
+  --texte:"Manrope",system-ui,sans-serif;
+  --rouge:#D8220F; --foret:#0B3D22; --foret-nuit:#082C19; --bleu:#0B3A7A;
+}
+body{
+  background:
+    radial-gradient(55vw 55vw at 100% 0%,rgba(216,34,15,.20),transparent 62%),
+    radial-gradient(60vw 60vw at 0% 45%,rgba(11,61,34,.16),transparent 62%),
+    radial-gradient(50vw 50vw at 85% 92%,rgba(246,203,101,.34),transparent 62%),
+    var(--creme);
+  background-attachment:fixed;
+}
+.verre,.barre,.rayon,.produit,.horaires,.chip,.pastille-fixe,.pause-btn,.hero-logo,.pied{
+  background:rgba(255,255,255,.42);
+  -webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);
+  border:1px solid rgba(255,255,255,.7);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(11,61,34,.06),0 22px 40px -26px rgba(11,61,34,.5);
+}
+.barre{background:rgba(255,255,255,.5);border-width:0 0 1px;border-color:rgba(255,255,255,.8)}
+.rayon,.produit{position:relative;overflow:hidden;border-radius:24px}
+.rayon::after,.produit::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 36%,rgba(255,255,255,.6) 50%,transparent 64%);transform:translateX(-120%);transition:transform .9s cubic-bezier(.2,.7,.2,1);pointer-events:none;z-index:3}
+@media (hover:hover){.rayon:hover::after,.produit:hover::after{transform:translateX(120%)}}
+.chip{background:rgba(255,255,255,.45)}
+.chip[aria-pressed="true"]{background:rgba(11,61,34,.88);color:var(--creme)}
+.pastille-fixe{background:rgba(255,255,255,.55);color:var(--foret)}
+.pause-btn{background:rgba(255,255,255,.6)}
+dialog{background:rgba(252,250,242,.82);-webkit-backdrop-filter:blur(26px) saturate(1.5);backdrop-filter:blur(26px) saturate(1.5);border:1px solid rgba(255,255,255,.8)}
+.fermer{background:rgba(255,255,255,.7)}
+
+/* Logo : détouré, posé directement sur le fond */
+.hero-logo{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0;margin-bottom:26px;transform:rotate(-3deg);border-radius:0}
+.hero-logo img{height:150px;filter:drop-shadow(0 18px 22px rgba(11,61,34,.28))}
+@media (min-width:900px){.hero-logo img{height:190px}}
+.logo img{height:62px}
+.barre .logo{background:none}
+.pied .logo{background:none;border:0;box-shadow:none;padding:0}
+.pied .logo img{height:96px}
+
+/* Accueil clair, couleurs du logo */
+.hero-texte{background:
+  radial-gradient(60% 70% at 92% 8%,rgba(246,203,101,.55),transparent 62%),
+  radial-gradient(60% 70% at 0% 100%,rgba(216,34,15,.22),transparent 62%),
+  linear-gradient(165deg,#FFFBEF,#F2E6C2);
+  color:var(--encre)}
+.hero-texte::after{border-color:rgba(11,61,34,.14);box-shadow:0 0 0 38px rgba(11,61,34,.04)}
+.hero h1{color:var(--foret);font-weight:800;letter-spacing:-.035em}
+.hero h1 em{color:var(--rouge);font-weight:700}
+.hero-sous{color:var(--doux)}
+.hero .oeil{color:var(--rouge)}
+.hero .btn-contour{color:var(--foret);border-color:var(--foret);background:rgba(255,255,255,.4)}
+.hero .btn-or{background:var(--or);color:var(--foret)}
+.marquee{background:var(--rouge);border-color:var(--foret)}
+.marquee-piste span{font-weight:800;font-style:normal}
+.titre-section,.hero h1,h2,h3{font-weight:800;letter-spacing:-.03em}
+
+/* Pied de page clair */
+.pied{background:rgba(255,255,255,.45);color:var(--encre);border-radius:0;border-width:1px 0 0}
+.pied h2{color:var(--rouge)}
+.pied li a{color:var(--foret)}
+.pied .copy{color:var(--doux);border-color:var(--ligne)}
+.pied li a:hover{color:var(--rouge)}
+.sombre{background:linear-gradient(160deg,#0B3D22,#082C19)}
+
+/* Logo animé : le texte arrive d'abord, puis les deux pommes tombent dessus */
+.logo-anime{display:block;position:relative;height:150px;aspect-ratio:700/690;margin:0 auto 0 0;filter:drop-shadow(0 18px 22px rgba(11,61,34,.28))}
+@media (min-width:900px){.logo-anime{height:190px}}
+.logo-anime img{position:absolute;inset:0;width:100%;height:100%;display:block}
+@keyframes texteArrive{from{opacity:0;transform:translateY(18px) scale(.93);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes pommesTombent{
+  0%{transform:translateY(-300%);opacity:0;animation-timing-function:cubic-bezier(.55,0,1,.45)}
+  6%{opacity:1}
+  50%{transform:translateY(0);animation-timing-function:ease-out}
+  63%{transform:translateY(-9%)}
+  74%{transform:translateY(0);animation-timing-function:ease-out}
+  84%{transform:translateY(-3%)}
+  92%,100%{transform:translateY(0)}
+}
+html.anim .lg-texte{animation:texteArrive .8s .15s cubic-bezier(.2,.7,.2,1) both}
+html.anim .lg-pommes{animation:pommesTombent 1.5s .95s both}
+
+/* Logo d'accueil : plus grand et centré */
+.hero-logo{display:flex;justify-content:center;width:100%;margin-bottom:30px}
+.logo-anime{height:230px;margin:0}
+@media (min-width:900px){.logo-anime{height:290px}}
+
+/* Fruits et légumes qui courent */
+.courses{position:relative;height:104px;overflow:hidden;background:linear-gradient(180deg,transparent,rgba(255,255,255,.35));border-bottom:1px solid rgba(255,255,255,.6)}
+.courses::before{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:repeating-linear-gradient(90deg,var(--foret) 0 18px,transparent 18px 30px);opacity:.25}
+.corredor{position:absolute;left:0;width:76px;height:auto;transform:scale(var(--sc,1));transform-origin:50% 100%;will-change:transform}
+.corredor svg{display:block;width:76px;height:auto;overflow:visible;filter:drop-shadow(0 6px 4px rgba(11,61,34,.22))}
+.corredor .corps{transform-box:view-box}
+.jambe{transform-box:view-box}
+.j1{transform-origin:31px 56px}
+.j2{transform-origin:49px 56px}
+@keyframes courseLeg{from{transform:rotate(-28deg)}to{transform:rotate(28deg)}}
+@keyframes courseBob{from{transform:translateY(0)}to{transform:translateY(-5px)}}
+@keyframes courseFile{from{transform:translateX(-110px)}to{transform:translateX(calc(100vw + 110px))}}
+html.anim .corredor{animation:courseFile var(--dur) linear var(--d) infinite}
+html.anim .jambe{animation:courseLeg .28s ease-in-out infinite alternate}
+html.anim .j2{animation-delay:-.14s}
+html.anim .corps{animation:courseBob .28s ease-in-out infinite alternate}
+html.anim .corredor:nth-child(even) .jambe{animation-duration:.34s}
+html.anim .corredor:nth-child(3n) .corps{animation-duration:.36s}
 </style>
 </head>
 <body>
-<header>
-<h1>MAG <span>MARKET</span></h1>
-<p>Votre épicerie internationale à Strasbourg : saveurs d'Europe de l'Est, du Caucase et d'Asie centrale.</p>
-<a class="btn" href="#contact">Nous trouver</a>
+
+<!-- Illustrations (remplaçables par de vraies photos : voir les <svg> marqués « emplacement photo ») -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+<g id="brochette-morceaux">
+  <rect x="22" y="28" width="16" height="16" rx="5" transform="rotate(-9 30 36)" fill="#9C3B2A"/>
+  <rect x="42" y="25" width="14" height="14" rx="4" transform="rotate(-9 49 32)" fill="#6FA24A"/>
+  <rect x="60" y="22" width="16" height="16" rx="5" transform="rotate(-9 68 30)" fill="#9C3B2A"/>
+  <rect x="80" y="19" width="14" height="14" rx="7" transform="rotate(-9 87 26)" fill="#E9BFD0"/>
+</g>
+<symbol id="p-tradition" viewBox="0 0 120 120">
+  <path d="M14 78c0-26 20-44 46-44s46 18 46 44c0 10-20 16-46 16S14 88 14 78z" fill="#D8994B"/>
+  <path d="M22 72c4-20 20-32 38-32s34 12 38 32" fill="none" stroke="#E9B870" stroke-width="5" stroke-linecap="round"/>
+  <path d="M42 56l8 18M58 52l8 20M74 56l6 16" stroke="#F6DFB0" stroke-width="6" stroke-linecap="round" fill="none"/>
+  <path d="M18 84c10 8 26 12 42 12s32-4 42-12" fill="none" stroke="#B9722F" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+</symbol>
+<symbol id="p-baguette" viewBox="0 0 120 120">
+  <g transform="rotate(-30 60 60)">
+    <rect x="4" y="44" width="112" height="32" rx="16" fill="#D8994B"/>
+    <rect x="9" y="48" width="102" height="8" rx="4" fill="#E9B870" opacity=".85"/>
+    <path d="M26 52l10 16M46 52l10 16M66 52l10 16M86 52l10 16" stroke="#F6DFB0" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</symbol>
+<symbol id="p-seigle" viewBox="0 0 120 120">
+  <path d="M16 80c0-26 20-44 44-44s44 18 44 44c0 10-18 16-44 16S16 90 16 80z" fill="#6A4327"/>
+  <path d="M24 74c4-18 18-28 36-28s32 10 36 28" fill="none" stroke="#8A5B35" stroke-width="5" stroke-linecap="round"/>
+  <g fill="#EAD6AA"><circle cx="44" cy="64" r="2.4"/><circle cx="58" cy="58" r="2.4"/><circle cx="72" cy="64" r="2.4"/><circle cx="52" cy="74" r="2.4"/><circle cx="68" cy="76" r="2.4"/><circle cx="82" cy="74" r="2.4"/><circle cx="36" cy="76" r="2.4"/></g>
+</symbol>
+<symbol id="p-croissant" viewBox="0 0 120 120">
+  <path d="M8 84c2-30 22-50 52-50s50 20 52 50c-7-9-14-11-20-10-4-14-14-22-32-22s-28 8-32 22c-6-1-13 1-20 10z" fill="#E3A24F"/>
+  <path d="M60 38v30M44 42l-6 28M76 42l6 28M30 52l-8 18M90 52l8 18" stroke="#B8702D" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <path d="M28 76c8-6 18-8 32-8s24 2 32 8" fill="none" stroke="#F1C27A" stroke-width="4" stroke-linecap="round" opacity=".75"/>
+</symbol>
+<symbol id="m-boeuf" viewBox="0 0 120 120">
+  <path d="M16 64c0-22 24-36 52-36 22 0 38 12 38 30 0 22-24 36-50 36S16 86 16 64z" fill="#C23B43"/>
+  <path d="M22 62c2-18 22-28 46-28 20 0 32 10 32 24" fill="none" stroke="#F4D9CC" stroke-width="6" stroke-linecap="round"/>
+  <path d="M44 58c8-4 16-2 22 2M54 76c8-3 18-1 26 4M72 52c6 0 12 2 16 6" stroke="#E98A8F" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <circle cx="32" cy="66" r="10" fill="#F6EEDD" stroke="#D9C8A8" stroke-width="2"/><circle cx="32" cy="66" r="4" fill="#E6D6B6"/>
+</symbol>
+<symbol id="m-brochettes" viewBox="0 0 120 120">
+  <g stroke="#8B6A3E" stroke-width="3" stroke-linecap="round"><path d="M8 38L112 22M8 64L112 48M8 90L112 74"/></g>
+  <use href="#brochette-morceaux"/><use href="#brochette-morceaux" y="26"/><use href="#brochette-morceaux" y="52"/>
+</symbol>
+<symbol id="m-poulet" viewBox="0 0 120 120">
+  <path d="M26 92l-10 12M94 92l10 12" stroke="#F6EEDD" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="26" cy="86" r="11" fill="#C97A28"/><circle cx="94" cy="86" r="11" fill="#C97A28"/>
+  <ellipse cx="60" cy="62" rx="40" ry="30" fill="#D58A30"/>
+  <ellipse cx="50" cy="50" rx="22" ry="11" fill="#EDB05A" opacity=".75"/>
+  <path d="M40 74c8 6 32 6 40 0" fill="none" stroke="#A96218" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+</symbol>
+<symbol id="m-saucisses" viewBox="0 0 120 120">
+  <g fill="none" stroke-linecap="round">
+    <path d="M16 34c18-12 38 12 88-2" stroke="#A9482B" stroke-width="20"/><path d="M16 34c18-12 38 12 88-2" stroke="#D07A52" stroke-width="5" opacity=".6"/>
+    <path d="M16 62c18-12 38 12 88-2" stroke="#A9482B" stroke-width="20"/><path d="M16 62c18-12 38 12 88-2" stroke="#D07A52" stroke-width="5" opacity=".6"/>
+    <path d="M16 90c18-12 38 12 88-2" stroke="#A9482B" stroke-width="20"/><path d="M16 90c18-12 38 12 88-2" stroke="#D07A52" stroke-width="5" opacity=".6"/>
+  </g>
+</symbol>
+<symbol id="e-cornichons" viewBox="0 0 120 120">
+  <rect x="32" y="32" width="56" height="74" rx="12" fill="#D4E6BC" stroke="#6F8F4A" stroke-width="3"/>
+  <rect x="36" y="18" width="48" height="16" rx="5" fill="#B83227"/>
+  <g fill="#5C8A3A" stroke="#3E6A28" stroke-width="1.5"><rect x="40" y="46" width="14" height="48" rx="7" transform="rotate(8 47 70)"/><rect x="58" y="44" width="14" height="50" rx="7" transform="rotate(-6 65 70)"/><rect x="73" y="50" width="12" height="44" rx="6" transform="rotate(10 79 72)"/></g>
+  <rect x="42" y="64" width="36" height="22" rx="4" fill="#FCFAF2" opacity=".92"/><path d="M48 72h24M48 79h16" stroke="#123A2B" stroke-width="2.4" stroke-linecap="round"/>
+</symbol>
+<symbol id="e-sarrasin" viewBox="0 0 120 120">
+  <path d="M30 62c4-18 18-28 30-28s26 10 30 28z" fill="#9A6B3E"/>
+  <g fill="#C9A06A"><circle cx="44" cy="54" r="2.4"/><circle cx="58" cy="46" r="2.4"/><circle cx="72" cy="52" r="2.4"/><circle cx="52" cy="58" r="2.4"/><circle cx="68" cy="60" r="2.4"/><circle cx="80" cy="58" r="2.4"/></g>
+  <path d="M18 62h84c0 24-18 40-42 40S18 86 18 62z" fill="#3E6B4E"/>
+  <path d="M28 70c12 8 52 8 64 0" fill="none" stroke="#F6CB65" stroke-width="3.5" stroke-linecap="round"/>
+</symbol>
+<symbol id="e-halva" viewBox="0 0 120 120">
+  <rect x="18" y="38" width="84" height="54" rx="10" fill="#E7C071"/>
+  <path d="M18 54h84M18 68h84M18 80h84" stroke="#B98A3A" stroke-width="3" opacity=".6"/>
+  <path d="M30 38c8 10 16 10 24 0M58 38c8 10 16 10 24 0" stroke="#F6E2A8" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <rect x="18" y="38" width="84" height="54" rx="10" fill="none" stroke="#B98A3A" stroke-width="3"/>
+</symbol>
+<symbol id="e-the" viewBox="0 0 120 120">
+  <rect x="34" y="34" width="52" height="70" rx="7" fill="#7A1E2B"/>
+  <rect x="31" y="24" width="58" height="14" rx="5" fill="#F6CB65"/>
+  <circle cx="60" cy="68" r="17" fill="#FCFAF2"/>
+  <path d="M52 76c0-12 8-18 18-20-1 12-6 20-18 20z" fill="#4D8B3A"/><path d="M52 76c5-6 9-10 14-15" stroke="#FCFAF2" stroke-width="1.6" fill="none"/>
+</symbol>
+<symbol id="f-saumon" viewBox="0 0 120 120">
+  <path d="M8 80c10-32 34-46 56-38 14 5 28 4 48-8v30c-16 14-34 16-48 8-16-8-36-2-56 18z" fill="#E8744F"/>
+  <path d="M20 72c12-22 30-30 46-24 12 4 28 4 42-4M26 84c12-12 26-16 40-10 14 6 28 6 42-2" stroke="#F8BFA2" stroke-width="4" stroke-linecap="round" fill="none"/>
+</symbol>
+<symbol id="f-maquereau" viewBox="0 0 120 120">
+  <path d="M8 60c16-24 50-30 78-10l22-14v48l-22-14c-28 20-62 14-78-10z" fill="#3F6F86"/>
+  <path d="M14 64c18 14 50 16 74-2-20 4-52 2-74 2z" fill="#CFE1E8"/>
+  <path d="M28 48c4 4 8 6 12 8M44 44c4 4 8 6 12 8M60 42c4 4 8 6 12 8" stroke="#1F3F52" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <circle cx="24" cy="58" r="3.6" fill="#FCFAF2"/><circle cx="24" cy="58" r="1.7" fill="#16241C"/>
+</symbol>
+<symbol id="f-hareng" viewBox="0 0 120 120">
+  <path d="M8 60c16-24 50-30 78-10l22-14v48l-22-14c-28 20-62 14-78-10z" fill="#AEBFC8"/>
+  <path d="M14 64c18 14 50 16 74-2-20 4-52 2-74 2z" fill="#EEF4F6"/>
+  <path d="M26 52c20-8 40-8 60-2" stroke="#6F8794" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <circle cx="24" cy="58" r="3.6" fill="#FCFAF2"/><circle cx="24" cy="58" r="1.7" fill="#16241C"/>
+</symbol>
+<symbol id="f-truite" viewBox="0 0 120 120">
+  <path d="M8 60c16-24 50-30 78-10l22-14v48l-22-14c-28 20-62 14-78-10z" fill="#B88C78"/>
+  <path d="M14 64c18 14 50 16 74-2-20 4-52 2-74 2z" fill="#F0DDCF"/>
+  <g fill="#6A4A3C"><circle cx="38" cy="50" r="2.2"/><circle cx="50" cy="46" r="2.2"/><circle cx="62" cy="48" r="2.2"/><circle cx="74" cy="52" r="2.2"/><circle cx="44" cy="58" r="2.2"/><circle cx="58" cy="56" r="2.2"/></g>
+  <circle cx="24" cy="58" r="3.6" fill="#FCFAF2"/><circle cx="24" cy="58" r="1.7" fill="#16241C"/>
+</symbol>
+</defs>
+</svg>
+
+<a class="saut" href="#contenu">Aller au contenu</a>
+
+<header class="barre">
+  <div class="barre-in">
+    <a class="logo" href="#haut" aria-label="MAG MARKET, L'Est en France, haut de page"><img src="img/logo-transp.png" alt="MAG MARKET, l'Est en France" width="700" height="690"></a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path id="menu-ico" d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="nav" aria-label="Navigation principale">
+      <a href="#rayons">Les rayons</a>
+      <a href="#selection">La sélection</a>
+      <a href="#venir">Horaires</a>
+      <a href="#venir">Nous trouver</a>
+    </nav>
+  </div>
 </header>
-<section id="rayons">
-<h2>Nos rayons</h2>
-<div class="grille">
-<div class="carte"><h3>Boucherie</h3><p>Boucherie traditionnelle halal : viandes rouges et volaille, certifiées AVS.</p></div>
-<div class="carte"><h3>Boulangerie Blé et Pic</h3><p>Pains et viennoiseries faits maison, chaque jour.</p></div>
-<div class="carte"><h3>Épicerie internationale</h3><p>Produits d'Europe de l'Est, du Caucase et d'Asie centrale : conserves, thés, douceurs, spécialités.</p></div>
-<div class="carte"><h3>Fruits et légumes</h3><p>Une sélection fraîche, dont des variétés difficiles à trouver ailleurs.</p></div>
-</div>
+
+<main id="contenu">
+<span id="haut"></span>
+<section class="hero" aria-labelledby="titre-accueil">
+  <div class="hero-texte">
+    <div class="hero-in">
+      <a class="hero-logo" href="#haut" aria-label="MAG MARKET, L'Est en France"><span class="logo-anime"><img class="lg-texte" src="img/logo-texte.png" alt="" width="700" height="690"><img class="lg-pommes" src="img/logo-pommes.png" alt="" width="700" height="690"></span></a>
+      <p class="oeil">Strasbourg-Hautepierre</p>
+      <h1 id="titre-accueil"><span class="l"><span>Le goût de</span></span> <span class="l"><span><em>se retrouver.</em></span></span></h1>
+      <p class="hero-sous">Boulangerie, boucherie, épicerie de l'Est et poissonnerie sous le même toit. Venez remplir le panier, ou juste goûter.</p>
+      <div class="hero-actions">
+        <a class="btn btn-or" href="#rayons">Découvrir les rayons</a>
+        <a class="btn btn-contour" href="#venir">Venir au magasin</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-art">
+    <img src="img/legumes.jpg" alt="Les étals de fruits et légumes de MAG MARKET : pommes, nectarines, pastèques, agrumes et herbes fraîches" width="1500" height="959" fetchpriority="high">
+  </div>
 </section>
-<section id="contact">
-<h2>Nous trouver</h2>
-<p><strong>MAG MARKET</strong><br>16 Rue Charles Péguy, 67200 Strasbourg<br>Téléphone : <a href="tel:+33982525698">09 82 52 56 98</a></p>
-<table>
-<tr><td>Lundi – Samedi</td><td>9h – 20h</td></tr>
-<tr><td>Dimanche</td><td>9h – 18h</td></tr>
-</table>
+
+<div class="courses" aria-hidden="true"><span class="corredor" style="--dur:11s;--d:0s;--sc:1.0;bottom:6px"><svg viewBox="0 0 80 92" aria-hidden="true" focusable="false"><g class="corps"><circle cx="40" cy="36" r="22" fill="#D8220F"/><path d="M40 16 q-8 -9 -18 -4 q9 9 18 4z" fill="#0B3D22"/><path d="M40 16 l-2 -6" stroke="#0B3D22" stroke-width="3" stroke-linecap="round"/><ellipse cx="32" cy="28" rx="4" ry="6" fill="#fff" opacity=".35"/></g></svg></span><span class="corredor" style="--dur:14s;--d:-4s;--sc:0.8;bottom:14px"><svg viewBox="0 0 80 92" aria-hidden="true" focusable="false"><g class="corps"><ellipse cx="40" cy="36" rx="25" ry="18" fill="#F6CB65"/><path d="M14 36 l-6 -3 l6 -3z" fill="#F6CB65"/><path d="M62 36 l6 -3 l-6 -3z" fill="#F6CB65"/><ellipse cx="32" cy="28" rx="6" ry="3" fill="#fff" opacity=".45"/></g></svg></span><span class="corredor" style="--dur:12.5s;--d:-7s;--sc:0.95;bottom:4px"><svg viewBox="0 0 80 92" aria-hidden="true" focusable="false"><g class="corps"><path d="M26 22 Q40 14 54 22 L44 62 Q40 66 36 62 Z" fill="#F28C28"/><path d="M40 14 q-6 -10 -14 -6 q8 4 14 6z M40 14 q2 -10 10 -10 q-4 6 -10 10z" fill="#2E8B3E"/><path d="M32 30 l3 2 M42 36 l3 2 M36 46 l3 2" stroke="#C9661A" stroke-width="2" stroke-linecap="round"/></g></svg></span><span class="corredor" style="--dur:15s;--d:-2s;--sc:0.7;bottom:18px"><svg viewBox="0 0 80 92" aria-hidden="true" focusable="false"><g class="corps"><circle cx="40" cy="38" r="22" fill="#D8220F"/><path d="M40 18 q-1 -8 4 -12" stroke="#6B4423" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M42 16 q8 -12 18 -8 q-8 10 -18 8z" fill="#2E8B3E"/><ellipse cx="32" cy="30" rx="4" ry="7" fill="#fff" opacity=".4"/></g></svg></span><span class="corredor" style="--dur:10s;--d:-9s;--sc:0.9;bottom:8px"><svg viewBox="0 0 80 92" aria-hidden="true" focusable="false"><g class="corps"><ellipse cx="40" cy="34" rx="32" ry="14" fill="#3E8E41"/><path d="M22 26 l4 16 M36 22 l4 22 M50 26 l4 16" stroke="#2A6B2E" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="30" cy="28" rx="10" ry="3" fill="#fff" opacity=".3"/></g></svg></span><span class="corredor" style="--dur:13s;--d:-5s;--sc:0.85;bottom:2px"><svg viewBox="0 0 80 92" aria-hidden="true" focusable="false"><g class="corps"><path d="M40 16 C58 14 62 34 58 46 C54 60 26 60 22 46 C18 34 22 14 40 16z" fill="#E8A317"/><path d="M40 16 q-2 -8 -8 -8 M40 16 q6 -8 12 -4" stroke="#2E8B3E" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="30" cy="32" rx="4" ry="8" fill="#fff" opacity=".35"/></g></svg></span><span class="corredor" style="--dur:16s;--d:-12s;--sc:0.6;bottom:20px"><svg viewBox="0 0 80 92" aria-hidden="true" focusable="false"><g class="corps"><circle cx="40" cy="36" r="22" fill="#D8220F"/><path d="M40 16 q-8 -9 -18 -4 q9 9 18 4z" fill="#0B3D22"/><path d="M40 16 l-2 -6" stroke="#0B3D22" stroke-width="3" stroke-linecap="round"/><ellipse cx="32" cy="28" rx="4" ry="6" fill="#fff" opacity=".35"/></g></svg></span></div>
+<section class="bande" id="rayons" aria-labelledby="titre-rayons">
+  <div class="wrap">
+    <p class="oeil">Quatre rayons</p>
+    <h2 class="titre-section" id="titre-rayons">Par où commencer&nbsp;?</h2>
+    <p class="intro">Touchez un rayon, les produits s'affichent juste en dessous.</p>
+    <ul class="rayons" id="liste-rayons"></ul>
+  </div>
 </section>
-<footer>
-<p><a href="https://www.instagram.com/mag_market/">Instagram</a> · <a href="https://www.facebook.com/magmarket67/">Facebook</a> · <a href="https://www.tiktok.com/@mag.market">TikTok</a></p>
-<p>&copy; 2026 MAG MARKET – SAS MAGOT, Strasbourg</p>
+
+<section class="bande bande-sable" id="selection" aria-labelledby="titre-selection">
+  <div class="wrap">
+    <p class="oeil">La sélection</p>
+    <h2 class="titre-section" id="titre-selection" tabindex="-1">Ce qu'on trouve en rayon</h2>
+    <p class="intro">Filtrez par rayon, ouvrez une fiche pour voir le détail.</p>
+    <div class="filtres" role="group" aria-label="Filtrer la sélection">
+      <button class="chip" type="button" data-rayon="tous" aria-pressed="true">Tous <small></small></button>
+      <button class="chip" type="button" data-rayon="boulangerie" aria-pressed="false">Boulangerie <small></small></button>
+      <button class="chip" type="button" data-rayon="boucherie" aria-pressed="false">Boucherie <small></small></button>
+      <button class="chip" type="button" data-rayon="est" aria-pressed="false">Épicerie de l'Est <small></small></button>
+      <button class="chip" type="button" data-rayon="poisson" aria-pressed="false">Poissonnerie <small></small></button>
+    </div>
+    <p class="resultat" id="resultat" role="status" aria-live="polite"></p>
+    <ul class="produits" id="liste-produits"></ul>
+    <div class="vide" id="vide" hidden>
+      <p>Aucun produit à afficher pour ce filtre.</p>
+      <button class="btn btn-foret" type="button" id="reset-prix">Voir tous les produits du rayon</button>
+    </div>
+    <p class="note">Les produits marqués « exemple » servent à remplir la démo. Disponibilité confirmée en magasin.</p>
+  </div>
+</section>
+
+<section class="bande sombre" id="venir" aria-labelledby="titre-venir">
+  <div class="wrap visite">
+    <div>
+      <p class="oeil">Venir nous voir</p>
+      <h2 class="titre-section" id="titre-venir">On se voit au marché&nbsp;?</h2>
+      <address class="adresse" id="adresse">MAG MARKET<span>16 rue Charles Péguy<br>67200 Strasbourg</span></address>
+      <p class="tel">Une question avant de passer ? <a href="tel:+33982525698">09 82 52 56 98</a></p>
+      <div class="visite-actions">
+        <a class="btn btn-or" id="itineraire" href="https://www.google.com/maps/dir/?api=1&destination=16+rue+Charles+P%C3%A9guy%2C+67200+Strasbourg" target="_blank" rel="noopener">
+          Calculer mon itinéraire
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <button class="btn btn-contour" type="button" id="copier">Copier l'adresse</button>
+      </div>
+      <p class="copie" id="copie" role="status" aria-live="polite"></p>
+      <figure class="facade"><img src="img/facade.jpg" alt="Façade de MAG MARKET : grande enseigne rouge et verte au-dessus de l'entrée vitrée" width="1000" height="964" loading="lazy"><figcaption>Repérez la grande enseigne MAG MARKET.</figcaption></figure>
+    </div>
+    <div class="horaires">
+      <h3>Horaires</h3>
+      <p class="pastille-fixe">Horaires à confirmer</p>
+      <table>
+        <caption class="sr-only">Horaires d'ouverture, à titre indicatif</caption>
+        <tbody id="tableau-horaires">
+          <tr data-j="1"><td>Lundi</td><td>8 h – 20 h</td></tr>
+          <tr data-j="2"><td>Mardi</td><td>8 h – 20 h</td></tr>
+          <tr data-j="3"><td>Mercredi</td><td>8 h – 20 h</td></tr>
+          <tr data-j="4"><td>Jeudi</td><td>8 h – 20 h</td></tr>
+          <tr data-j="5"><td>Vendredi</td><td>8 h – 20 h</td></tr>
+          <tr data-j="6"><td>Samedi</td><td>8 h – 20 h</td></tr>
+          <tr data-j="0"><td>Dimanche</td><td>9 h – 18 h</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Emplacement prévu pour vos horaires confirmés. Les valeurs ci-dessus sont indicatives.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<dialog id="fiche" aria-labelledby="fiche-titre">
+  <div class="fiche">
+    <button class="fermer" type="button" id="fiche-fermer" aria-label="Fermer la fiche">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="fiche-art" id="fiche-art"></div>
+    <div class="fiche-corps">
+      <p class="fiche-rayon" id="fiche-rayon"></p>
+      <h3 id="fiche-titre"></h3>
+      <p id="fiche-desc"></p>
+            <p class="fiche-note" id="fiche-note">Disponibilité confirmée en magasin.</p>
+      <div class="fiche-actions">
+        <a class="btn btn-foret" href="#venir" id="fiche-venir">Voir comment venir</a>
+        <button class="btn btn-contour sur-clair" type="button" id="fiche-ok">Fermer</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<button type="button" class="pause-btn" id="pause" aria-pressed="false">Pause des animations</button>
+
+<footer class="pied">
+  <div class="wrap">
+    <div class="pied-in">
+      <div>
+        <a class="logo" href="#haut" aria-label="MAG MARKET, haut de page"><img src="img/logo-transp.png" alt="MAG MARKET, l'Est en France" width="700" height="690" loading="lazy"></a>
+        <p style="margin-top:14px;max-width:26em">Le goût de se retrouver, à Strasbourg-Hautepierre.</p>
+      </div>
+      <div>
+        <h2>Adresse</h2>
+        <p>16 rue Charles Péguy<br>67200 Strasbourg<br>09 82 52 56 98</p>
+      </div>
+      <div>
+        <h2>Nous suivre</h2>
+        <ul>
+          <li><a href="https://www.instagram.com/mag_market/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.facebook.com/magmarket67/" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://www.tiktok.com/@mag.market" target="_blank" rel="noopener">TikTok</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="copy">© 2026 MAG MARKET, SAS MAGOT, Strasbourg</p>
+  </div>
 </footer>
+
+<script>
+(function(){
+  var RAYONS={
+    boulangerie:{nom:'Boulangerie',desc:'Pains du jour et viennoiseries',teinte:'#F6E3BC',symboles:['p-baguette','p-tradition','p-croissant']},
+    boucherie:{nom:'Boucherie',desc:'Viandes à la coupe et marinades',teinte:'#F6D6D1',photo:'img/boucherie.jpg',symboles:['m-boeuf','m-brochettes','m-poulet']},
+    est:{nom:"Épicerie de l'Est",desc:'Conserves, thés et douceurs',teinte:'#DCE8CB',symboles:['e-cornichons','e-the','e-halva']},
+    poisson:{nom:'Poissonnerie',desc:'Poissons frais et fumés',teinte:'#D3E5EC',symboles:['f-saumon','f-maquereau','f-truite']}
+  };
+  var PRODUITS=[
+    {id:'tradition',rayon:'boulangerie',nom:'Tradition française',sym:'p-tradition',desc:'Croûte dorée et craquante, mie souple et alvéolée. Une pâte qui lève lentement, pour le pain du quotidien.'},
+    {id:'baguette',rayon:'boulangerie',nom:'Baguette du jour',sym:'p-baguette',desc:'La baguette classique, cuite plusieurs fois dans la journée pour arriver chaude sur la table.'},
+    {id:'seigle',rayon:'boulangerie',nom:'Pain de seigle noir',sym:'p-seigle',desc:'Mie dense et sombre, goût légèrement acidulé. Il accompagne très bien le saumon fumé et les charcuteries.'},
+    {id:'croissant',rayon:'boulangerie',nom:'Croissant pur beurre',sym:'p-croissant',desc:'Feuilleté, doré, croustillant à l’extérieur et fondant au cœur. Parfait pour le petit déjeuner du dimanche.'},
+    {id:'cote',rayon:'boucherie',nom:'Côte de bœuf',sym:'m-boeuf',photo:'img/boucherie.jpg',desc:'Une belle pièce persillée, à griller à feu vif pour partager à plusieurs. Taillée à la demande au comptoir.'},
+    {id:'brochettes',rayon:'boucherie',nom:'Brochettes marinées',sym:'m-brochettes',desc:'Morceaux marinés aux épices et aux herbes, prêts à passer au four ou au barbecue.'},
+    {id:'poulet',rayon:'boucherie',nom:'Poulet entier',sym:'m-poulet',desc:'Un poulet à rôtir, tendre et savoureux. Demandez-le prêt à cuire ou découpé.'},
+    {id:'saucisses',rayon:'boucherie',nom:'Saucisses du boucher',sym:'m-saucisses',desc:'Saucisses de boucherie à poêler ou à griller, pour un repas simple et généreux.'},
+    {id:'cornichons',rayon:'est',nom:'Cornichons marinés',sym:'e-cornichons',desc:'Croquants, acidulés, parfumés à l’aneth et à l’ail. Un classique de la table d’Europe de l’Est.'},
+    {id:'sarrasin',rayon:'est',nom:'Sarrasin grillé',sym:'e-sarrasin',desc:'Le sarrasin grillé (kasha) se cuit en quelques minutes et se sert en accompagnement ou en plat complet.'},
+    {id:'halva',rayon:'est',nom:'Halva au tournesol',sym:'e-halva',desc:'Une douceur dense et fondante, à croquer avec un thé bien chaud.'},
+    {id:'the',rayon:'est',nom:'Thé noir en boîte',sym:'e-the',desc:'Un thé noir corsé, dans une boîte à garder. Idéal avec une cuillère de confiture ou une douceur.'},
+    {id:'saumon',rayon:'poisson',nom:'Saumon fumé de Norvège',sym:'f-saumon',desc:'Tranches fines, texture fondante, fumage délicat. Sur un pain de seigle avec un trait de citron.'},
+    {id:'maquereau',rayon:'poisson',nom:'Maquereau fumé',sym:'f-maquereau',desc:'Chair ferme et parfumée, au goût franc de fumée. À déguster tiède ou froid, avec des pommes de terre.'},
+    {id:'hareng',rayon:'poisson',nom:'Hareng mariné',sym:'f-hareng',desc:'Filets marinés à l’oignon et aux épices douces. Une entrée classique, à servir bien frais.'},
+    {id:'truite',rayon:'poisson',nom:'Truite fumée',sym:'f-truite',desc:'Une chair rosée et délicate, au fumage léger. Excellente en salade ou en tartine.'}
+  ];
+
+  PRODUITS.forEach(function(p){p.exemple=['tradition','cote','cornichons','saumon','maquereau'].indexOf(p.id)<0});
+  var etat={rayon:'tous'};
+  var elListe=document.getElementById('liste-produits');
+  var elRayons=document.getElementById('liste-rayons');
+  var elResultat=document.getElementById('resultat');
+  var elVide=document.getElementById('vide');
+  var chips=[].slice.call(document.querySelectorAll('.chip'));
+  var reduit=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function compte(k){return PRODUITS.filter(function(p){return k==='tous'||p.rayon===k}).length}
+  function pluriel(n,m,pl){return n+' '+(n>1?pl:m)}
+
+  /* Cartes des rayons */
+  function dessineRayons(){
+    var h='';
+    Object.keys(RAYONS).forEach(function(k,i){
+      var r=RAYONS[k];
+      var art=r.photo?'<img src="'+r.photo+'" alt="" loading="lazy">':'<svg viewBox="0 0 240 192" aria-hidden="true"><use href="#'+r.symboles[0]+'" x="6" y="30" width="120" height="120"/><use href="#'+r.symboles[2]+'" x="124" y="8" width="108" height="108"/><use href="#'+r.symboles[1]+'" x="60" y="62" width="130" height="130"/></svg>';
+      h+='<li class="rv" style="--d:'+((i%4)*90)+'ms"><button type="button" class="rayon" data-rayon="'+k+'" aria-pressed="false" style="--teinte:'+r.teinte+'"><span class="rayon-art">'+art+(r.photo?'':'<span class="etiq">Visuel illustratif</span>')+'</span><span class="rayon-corps"><span class="rayon-nom">'+r.nom+'</span><span class="rayon-desc">'+r.desc+'</span><span class="rayon-go">'+pluriel(compte(k),'produit','produits')+' <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></button></li>';
+    });
+    elRayons.innerHTML=h;
+  }
+
+  /* Grille de produits */
+  function carte(p,i){
+    var r=RAYONS[p.rayon];
+    return '<li style="--i:'+i+'"><button type="button" class="produit" data-id="'+p.id+'" aria-haspopup="dialog" style="--teinte:'+r.teinte+'"><span class="produit-art">'+(p.photo?'<img src="'+p.photo+'" alt="" loading="lazy">':'<svg viewBox="0 0 120 120" aria-hidden="true"><use href="#'+p.sym+'"/></svg>')+(p.photo?'':'<span class="etiq">Visuel illustratif</span>')+'</span><span class="produit-corps"><span class="produit-rayon">'+r.nom+(p.exemple?' · exemple':'')+'</span><span class="produit-nom">'+p.nom+'</span></span></button></li>';
+  }
+  function majSelection(){
+    var liste=PRODUITS.filter(function(p){
+      return etat.rayon==='tous'||p.rayon===etat.rayon;
+    });
+    elListe.innerHTML=liste.map(carte).join('');
+    elVide.hidden=liste.length>0;
+    var nomRayon=etat.rayon==='tous'?'':' en '+RAYONS[etat.rayon].nom.toLowerCase();
+    elResultat.textContent=liste.length?pluriel(liste.length,'produit affiché','produits affichés')+nomRayon:'Aucun produit à afficher'+nomRayon;
+    chips.forEach(function(c){
+      var k=c.getAttribute('data-rayon');
+      c.setAttribute('aria-pressed',String(k===etat.rayon));
+      c.querySelector('small').textContent=compte(k);
+    });
+    [].forEach.call(elRayons.querySelectorAll('.rayon'),function(b){
+      b.setAttribute('aria-pressed',String(b.getAttribute('data-rayon')===etat.rayon));
+    });
+  }
+
+  chips.forEach(function(c){c.addEventListener('click',function(){etat.rayon=c.getAttribute('data-rayon');majSelection()})});
+  document.getElementById('reset-prix').addEventListener('click',function(){etat.rayon='tous';majSelection()});
+
+  elRayons.addEventListener('click',function(e){
+    var b=e.target.closest('.rayon');if(!b)return;
+    etat.rayon=b.getAttribute('data-rayon');
+    majSelection();
+    var cible=document.getElementById('selection');
+    cible.scrollIntoView({behavior:reduit?'auto':'smooth',block:'start'});
+    var t=document.getElementById('titre-selection');
+    setTimeout(function(){try{t.focus({preventScroll:true})}catch(x){t.focus()}},reduit?0:450);
+  });
+
+  /* Fiche produit */
+  var dlg=document.getElementById('fiche');
+  var declencheur=null;
+  elListe.addEventListener('click',function(e){
+    var b=e.target.closest('.produit');if(!b)return;
+    var p=PRODUITS.filter(function(x){return x.id===b.getAttribute('data-id')})[0];
+    if(!p)return;
+    var r=RAYONS[p.rayon];
+    declencheur=b;
+    dlg.style.setProperty('--teinte',r.teinte);
+    document.getElementById('fiche-art').innerHTML=p.photo?'<img src="'+p.photo+'" alt="">':'<svg viewBox="0 0 120 120" aria-hidden="true"><use href="#'+p.sym+'"/></svg>';
+    document.getElementById('fiche-rayon').textContent=r.nom+(p.exemple?' · exemple de démo':'');
+    document.getElementById('fiche-note').textContent=p.exemple?'Produit d’exemple pour la démo, visuel illustratif.':(p.photo?'Disponibilité confirmée en magasin.':'Disponibilité confirmée en magasin. Visuel illustratif.');
+    document.getElementById('fiche-titre').textContent=p.nom;
+    document.getElementById('fiche-desc').textContent=p.desc;
+    if(dlg.showModal){dlg.showModal()}else{dlg.setAttribute('open','')}
+  });
+  function ferme(){if(dlg.close){dlg.close()}else{dlg.removeAttribute('open')}}
+  document.getElementById('fiche-fermer').addEventListener('click',ferme);
+  document.getElementById('fiche-ok').addEventListener('click',ferme);
+  document.getElementById('fiche-venir').addEventListener('click',ferme);
+  dlg.addEventListener('click',function(e){if(e.target===dlg)ferme()});
+  dlg.addEventListener('close',function(){if(declencheur&&document.contains(declencheur)){try{declencheur.focus()}catch(x){}}});
+
+  /* Menu compact */
+  var mb=document.getElementById('menu-btn'),nav=document.getElementById('nav');
+  function menu(ouvert){
+    nav.classList.toggle('ouvert',ouvert);
+    mb.setAttribute('aria-expanded',String(ouvert));
+    mb.setAttribute('aria-label',ouvert?'Fermer le menu':'Ouvrir le menu');
+    document.getElementById('menu-ico').setAttribute('d',ouvert?'M6 6l12 12M18 6L6 18':'M4 7h16M4 12h16M4 17h16');
+  }
+  mb.addEventListener('click',function(){menu(!nav.classList.contains('ouvert'))});
+  nav.addEventListener('click',function(e){if(e.target.closest('a'))menu(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('ouvert')){menu(false);mb.focus()}});
+
+  /* Horaires et état d'ouverture (heure de Paris) */
+  var H={0:[9,18],1:[8,20],2:[8,20],3:[8,20],4:[8,20],5:[8,20],6:[8,20]};
+  var JOURS={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
+  function maintenant(){
+    try{
+      var p=new Intl.DateTimeFormat('en-US',{timeZone:'Europe/Paris',weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date());
+      var g=function(t){return p.filter(function(x){return x.type===t})[0].value};
+      return {j:JOURS[g('weekday')],m:(+g('hour'))*60+(+g('minute'))};
+    }catch(x){var d=new Date();return {j:d.getDay(),m:d.getHours()*60+d.getMinutes()}}
+  }
+  function statut(){
+    var n=maintenant();
+    [].forEach.call(document.querySelectorAll('#tableau-horaires tr'),function(tr){
+      tr.classList.toggle('aujourdhui',+tr.getAttribute('data-j')===n.j);
+    });
+  }
+
+  /* Copier l'adresse */
+  var cop=document.getElementById('copier'),msg=document.getElementById('copie');
+  var ADRESSE='MAG MARKET, 16 rue Charles Péguy, 67200 Strasbourg';
+  cop.addEventListener('click',function(){
+    function ok(){msg.textContent='Adresse copiée.'}
+    function ko(){msg.textContent='Copie impossible ici. Adresse : '+ADRESSE}
+    try{
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ADRESSE).then(ok,ko)}else{ko()}
+    }catch(x){ko()}
+  });
+
+  /* Animations : activées sauf si l'appareil demande moins de mouvement */
+  var html=document.documentElement,pauseBtn=document.getElementById('pause');
+  var sysReduit=reduit;
+  function anim(on){
+    html.classList.toggle('anim',on);
+    if(sysReduit){pauseBtn.disabled=true;pauseBtn.textContent='Animations réduites par votre appareil';pauseBtn.setAttribute('aria-pressed','true');return}
+    pauseBtn.setAttribute('aria-pressed',String(!on));
+    pauseBtn.textContent=on?'Pause des animations':'Reprendre les animations';
+  }
+  pauseBtn.addEventListener('click',function(){anim(!html.classList.contains('anim'))});
+  anim(!sysReduit);
+  var cibles=[].slice.call(document.querySelectorAll('.titre-section,.intro,.horaires,.adresse,.visite-actions'));
+  cibles.forEach(function(el){el.classList.add('rv2')});
+  function observe(){
+    var tous=[].slice.call(document.querySelectorAll('.rv,.rv2'));
+    if(!('IntersectionObserver' in window)){tous.forEach(function(e){e.classList.add('vu')});return}
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+    tous.forEach(function(e){io.observe(e)});
+  }
+  dessineRayons();majSelection();statut();observe();
+  setInterval(statut,60000);
+})();
+</script>
 </body>
 </html>
